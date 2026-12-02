@@ -273,6 +273,118 @@ const releases = [
     criticality: "Mineure",
     description: "Amélioration des fonctionnalités.",
     modules: []
+  },
+  {
+    version: "1.00.07",
+    date: "",
+    criticality: "Mineure",
+    description: "Simplification de la saisie (formulaire unique, moins de clics avant validation) et améliorations des modules Commande, Voyage et Caisse.",
+    modules: [
+      {
+        name: "Transversal",
+        features: [
+          "Les pages sont réduites en un seul formulaire pour diminuer le nombre de clics avant validation"
+        ]
+      },
+      {
+        name: "Commande",
+        features: [
+          "La date de chargement n'est plus conditionnée par la date du jour"
+        ]
+      },
+      {
+        name: "Voyage",
+        features: [
+          "La date de chargement n'est plus conditionnée par la date du jour",
+          "Pour un voyage issu d'une commande à voyages multiples, tous les nombres et montants sont par défaut ceux de la commande divisés par le nombre de voyages",
+          "Le contrôle du nombre de voyages est désormais appliqué aux voyages dupliqués",
+          "Enregistrement des charges provisoires dans un voyage et récupération de ces charges dans un autre voyage"
+        ]
+      },
+      {
+        name: "Caisse",
+        features: [
+          "Correction de la demande de correction par le responsable de service",
+          "Affichage des observations des agents N+1 et N+2"
+        ]
+      }
+    ]
+  },
+  {
+    version: "2.00.00",
+    date: "2026-10-27",
+    criticality: "Majeure",
+    description: "JTrucks Monitor passe sous Next.js et Vercel, devient plus sûr et plus rapide, et gagne un onglet « Alertes et Incidents ». Tableaux, détails de ligne et exports CSV/PDF sont entièrement repensés.",
+    modules: [
+      {
+        name: "JTrucks Monitor",
+        features: [
+          // --- Alertes et Incidents ---
+          "Nouveau : onglet « Alertes et Incidents » dans le menu Supervision (après Exploitation), avec une pastille dans le menu. Dix types d'anomalies sont calculés automatiquement à partir des données déjà chargées et recalculés à chaque chargement",
+          "Nouveau : alertes voyages — voyage sans retour (avertissement à 48 h, critique à 96 h) ; voyage terminé non facturé (avertissement à 7 jours, critique à 30 jours)",
+          "Nouveau : alertes facturation — facture non payée (avertissement à 30 jours, critique à 60 jours) ; facture refusée (critique, toujours)",
+          "Nouveau : alertes caisse, commandes et guérite — caisse validée non exécutée (avertissement à 2 jours, critique à 5 jours) ; caisse rejetée, commande rejetée ou à corriger et sortie refusée à la guérite (avertissement, toujours)",
+          "Nouveau : alerte de disponibilité des véhicules ou des chauffeurs (parc de 5 ou plus) — avertissement à 30 % ou moins, critique à 15 % ou moins",
+          "Nouveau : compteurs Critiques, Avertissements et Total ; filtres par gravité, type et recherche ; tableau paginé (25, 50 ou 100 lignes) ; bouton « Ouvrir » vers l'élément concerné, déjà filtré ; exports CSV et PDF de toutes les alertes du filtre affiché",
+          "Changement : les alertes voyages, factures et ressources reflètent l'état actuel ; celles des commandes, de la caisse et de la guérite dépendent de la période sélectionnée",
+
+          // --- Tableaux et détail d'une ligne ---
+          "Nouveau : colonnes prioritaires affichées d'abord (8 sur grand écran, 7 sur ordinateur, 6 sur tablette, 4 sur téléphone) ; le bouton « Colonnes » affiche ou masque les autres, le choix est mémorisé par tableau ; les colonnes masquées restent prises en compte par la recherche, le tri et les exports",
+          "Nouveau : sur téléphone (sous 768 px), chaque ligne de tableau devient une carte avec la référence en titre",
+          "Nouveau : densité confortable ou compacte, première colonne figée, texte long coupé par « … » et lisible au survol, 25, 50 ou 100 lignes par page — valable pour les applications, Exploitation, Statistiques et Alertes",
+          "Nouveau : panneau de détail identique dans tous les tableaux, avec tous les champs de la ligne (ceux absents du tableau sont regroupés sous « Autres informations »)",
+          "Nouveau : sous-tableaux dans le panneau de détail — Facturation (lignes de facture), Voyages à facturer (informations du voyage et charges à facturer), Guérite (matériel du mouvement), Caisse (motifs), Voyage (événements, puis actions de chaque événement en le dépliant)",
+          "Nouveau : sections de sous-tableaux repliables avec leur nombre de lignes, repère devant les lignes qui ont un sous-tableau, cartes dans la feuille du bas sur téléphone ; sous-tableau construit à l'ouverture pour des listes plus rapides",
+          "Nouveau : export d'une fiche — les boutons CSV et PDF du panneau exportent la ligne et tous ses détails, y compris pour une ligne sans sous-tableau",
+
+          // --- Exports ---
+          "Nouveau : exports CSV et PDF à cases à cocher dans la même fenêtre, colonnes affichées cochées par défaut, raccourcis « Tout cocher », « Colonnes affichées » et « Aucune » ; CSV sans limite de champs, PDF de 3 à 8 champs ; l'ordre de sélection devient l'ordre des colonnes du fichier",
+          "Nouveau : l'export reprend la vue affichée (recherche, filtres, tri et toutes les pages) ou uniquement la « Page affichée » ; le nom du fichier contient la période (ex. commandes_hier_2026-10-27.csv) ; nombres bruts dans le CSV pour être additionnés dans Excel",
+
+          // --- Autres nouveautés ---
+          "Nouveau : statut de mise à jour dans la barre latérale — « Chargement… », « Actualisation… », « Mis à jour à 14:32 », « Données partielles » ou « Échec »",
+          "Nouveau : liens partageables — l'onglet et la période figurent dans l'adresse (ex. #tab=statistiques&p=Hier, #tab=alertes) ; le bouton « précédent » du navigateur fonctionne ; la période et le menu replié sont mémorisés",
+          "Nouveau : cache par période — revenir sur une période chargée depuis moins de 5 minutes ne fait aucune requête",
+          "Nouveau : notifications discrètes à la place des neuf fenêtres bloquantes du navigateur",
+          "Nouveau : page 404 claire pour toute adresse inconnue (vraie erreur HTTP 404, mode sombre pris en compte) avec un bouton « Retour au tableau de bord » ou « Retour à la connexion »",
+
+          // --- Améliorations ---
+          "Amélioration : performance — scripts regroupés et minifiés (environ 470 Ko avant, 290 Ko aujourd'hui), bibliothèque PDF téléchargée uniquement au premier export PDF, bibliothèques servies par le site lui-même (plus de dépendance à jsDelivr ni à unpkg), délai de frappe de 200 ms sur les recherches de tableaux",
+          "Amélioration : fiabilité — en cas d'échec partiel, la section en panne est nommée dans un bandeau avec « Réessayer » et le statut passe à « Données partielles » ; en cas d'échec total, une vraie erreur s'affiche avec notification et « Réessayer »",
+          "Amélioration : délai maximal de 30 secondes par requête avec message clair ; messages de connexion distincts (identifiants incorrects, trop de tentatives, service indisponible) ; session expirée = retour à la connexion avec un message, sans boucle de redirection",
+          "Amélioration : premier chargement avec blocs animés (skeleton) à la place des cartes, graphiques et tableaux ; rechargements avec anciennes données grisées et barre de progression ; boutons d'export PDF désactivés avec indicateur pendant la génération",
+          "Amélioration : période visible sur mobile — le bouton de période affiche son nom et ses dates courtes (ex. « Cette semaine » puis « 26 oct. – 1 nov. ») et tient dès 320 px de large, en clair comme en sombre",
+          "Amélioration : accessibilité — lien « Aller au contenu », indicateur de focus au clavier, page courante signalée dans le menu, touche Échap pour fermer les panneaux, annonces pour les lecteurs d'écran, respect du réglage « réduire les animations » et du mode sombre",
+
+          // --- Sécurité ---
+          "Sécurité : connexion traitée côté serveur — le navigateur envoie un simple formulaire au site et c'est le serveur qui contacte FormSolution ; le mot de passe n'est plus encodé ni transmis directement à FormSolution depuis le navigateur",
+          "Sécurité : cookies de session invisibles du JavaScript (HttpOnly), limités au même site (SameSite=Lax) et chiffrés en transit (Secure) ; la déconnexion efface réellement les cookies côté serveur",
+          "Sécurité : limitation des tentatives de connexion — 8 échecs en 10 minutes par adresse IP, puis blocage temporaire avec un message clair",
+          "Sécurité : accès au tableau de bord protégé — sans cookie de connexion, le serveur redirige vers la connexion avant d'envoyer la page",
+          "Sécurité : relais des données en liste blanche — seules les lectures nécessaires au tableau de bord passent par le site, tout le reste est refusé",
+          "Sécurité : la connexion et la déconnexion vérifient l'origine de la requête (protection contre les requêtes frauduleuses)",
+          "Sécurité : en-têtes de sécurité — politique de contenu (CSP), HSTS, interdiction d'intégrer le site dans un autre (X-Frame-Options) et autres protections standard",
+          "Sécurité : bibliothèque PDF jsPDF 2.5.2 (une faille critique et deux élevées) remplacée par la version 4.2.1 ; 0 faille connue",
+
+          // --- Corrections ---
+          "Correction : quand toutes les vues de données échouaient, l'écran affichait des zéros avec la mention « à jour » ; c'est maintenant une erreur explicite. Une section de données en panne n'est plus ignorée sans avertissement",
+          "Correction : le tableau de bord n'apparaît plus brièvement avant la redirection vers la connexion",
+          "Correction : le nom de l'application web (manifest) était vide ; il vaut maintenant « JTrucks Monitor »",
+          "Correction : les compteurs (ex. « 1300 résultats ») et les colonnes de volume et de quantité de Carburation s'affichent avec séparateur de milliers ; les axes et infobulles des graphiques sont toujours en français, quelle que soit la langue du navigateur",
+          "Correction : le panneau de détail d'une ligne n'est plus blanc en mode sombre (titre presque invisible)",
+          "Correction : « Ce trimestre » affichait une fin de trimestre fausse (« Du 01/10/2026 au 31/01/2027 » en novembre) ; il se termine maintenant à la fin du trimestre",
+
+          // --- Suppressions et changements d'interface ---
+          "Suppression : onglet « À propos », fil d'ariane de la barre du haut, badges « Temps réel » (tableau de bord et Exploitation), et marquage « vue / non vue » des alertes (case, bouton, compteur « Déjà vues » et mémorisation locale)",
+          "Suppression : sélecteur d'application « Toutes » de la barre latérale (remplacé par le menu « Applications ») et bloc nom d'utilisateur en bas de la barre latérale (le nom reste dans le menu en haut à droite, avec la déconnexion)",
+          "Changement : le bloc date de la période passe dans la barre supérieure, à côté du sélecteur de période ; les 10 boutons « Actualiser » sont remplacés par une icône ⟳ à côté du statut de mise à jour ; « Système opérationnel » et « Données en direct » sont remplacés par « Mis à jour à HH:MM » ; « Activité récente » passe en pleine largeur",
+          "Changement : le rafraîchissement automatique toutes les 5 minutes est supprimé — les données se rechargent au changement de période et avec l'icône ⟳",
+          "Suppression : carte « Localisation de la flotte » et bibliothèque Leaflet (aucune position GPS n'était disponible) ; le bloc QHSE du tableau de bord devient l'onglet « Alertes et Incidents »",
+          "Changement : l'ancien dépliement des sous-tableaux sous la ligne est remplacé par le panneau de détail commun, pour un comportement identique partout",
+          "Suppression : page d'accueil commerciale (/landing-page), page de contact (/contact) avec son formulaire d'envoi, et anciennes adresses en .html (/index.html, /login.html…), qui répondent maintenant par la page 404 ; seules / (tableau de bord) et /login existent"
+        ]
+      }
+    ]
   }
   // 👉 Ajoutez vos futures versions ici, à la suite, en suivant le MODÈLE en haut du fichier.
 ];
