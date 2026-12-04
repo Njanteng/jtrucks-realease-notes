@@ -14,6 +14,17 @@
       MODULE_STYLES plus bas (pour hériter de sa couleur et son sigle).
       Pour un nouveau module, ajoutez d'abord une entrée dans
       MODULE_STYLES.
+   6. Dans chaque module, rangez les fonctionnalités dans l'une des
+      deux listes (chacune est optionnelle) :
+        - `fonctionnelles` : ce que l'utilisateur métier voit ou fait
+          (écran, parcours, règle de gestion, document, notification,
+          rapport ou indicateur métier).
+        - `techniques` : comment le système est construit, sécurisé et
+          exploité (architecture, hébergement, sécurité, performance,
+          dépendances, maintenance, corrections invisibles pour le métier).
+      Règle de décision : « Un utilisateur métier remarquerait-il ce
+      changement dans son travail ? » Oui → fonctionnelles, non → techniques.
+      On juge l'effet, pas la manière dont c'est réalisé.
 
    MODÈLE :
    {
@@ -24,9 +35,12 @@
      modules: [
        {
          name: "Voyage",
-         features: [
-           "Nouvelle fonctionnalité 1",
-           "Nouvelle fonctionnalité 2"
+         fonctionnelles: [
+           "Nouvelle fonctionnalité visible par l'utilisateur 1",
+           "Nouvelle fonctionnalité visible par l'utilisateur 2"
+         ],
+         techniques: [
+           "Évolution technique invisible pour l'utilisateur"
          ]
        }
      ]
@@ -56,21 +70,23 @@ const releases = [
     modules: [
       {
         name: "Transversal",
-        features: [
+        fonctionnelles: [
           "Authentification de l'usager sur le guichet",
           "Génération automatique du numéro de dossier dans chaque module",
-          "Création de la liste des données partagées entre plusieurs modules, en fonction des choix (blocs communs)",
           "Signature par QR-Code de tous les documents validés",
           "Suivi des étapes de traitement de chaque dossier",
           "Interruption / reprise du dossier",
           "Rollback sur un dossier (en cas d'erreur par exemple)",
           "Changement des droits d'accès (en cas de départ d'un employé)",
           "Mise en place de la charte graphique et du fond de page pour les documents PDF"
+        ],
+        techniques: [
+          "Création de la liste des données partagées entre plusieurs modules, en fonction des choix (blocs communs)"
         ]
       },
       {
         name: "Commande",
-        features: [
+        fonctionnelles: [
           "Commande pour un client enregistré dans la base de données",
           "Commande pour un client divers (non-enregistré dans la base de données)",
           "Commande pour un voyage simple (une course)",
@@ -99,7 +115,7 @@ const releases = [
       },
       {
         name: "Voyage",
-        features: [
+        fonctionnelles: [
           "Le gestionnaire de flotte peut remplir un formulaire de demande de voyage (chargement et livraison)",
           "Le gestionnaire de flotte peut faire un chargement suivi du retour au parc",
           "Le gestionnaire de flotte peut créer plusieurs voyages avec le même numéro de commande (voyages multiples)",
@@ -123,7 +139,7 @@ const releases = [
       },
       {
         name: "Carburation",
-        features: [
+        fonctionnelles: [
           "Demande de carburation",
           "Traitement de la demande de carburation",
           "Correction de la demande de carburation",
@@ -136,7 +152,7 @@ const releases = [
       },
       {
         name: "Suivi du voyage",
-        features: [
+        fonctionnelles: [
           "Extension d'un voyage (livraison, chargement)",
           "Livraison (événements de gestion de la livraison)",
           "Négociations (policières, pont bascule)",
@@ -151,7 +167,7 @@ const releases = [
       },
       {
         name: "Caisse",
-        features: [
+        fonctionnelles: [
           "En cas de voyage prépayé avec avance déjà perçue, le paiement du solde est initié sur base du numéro de commande",
           "Versement pour une commande",
           "Versement pour autre service",
@@ -174,7 +190,7 @@ const releases = [
       },
       {
         name: "Facturation",
-        features: [
+        fonctionnelles: [
           "Création de facture proforma",
           "Création de facture acompte",
           "Création de facture solde",
@@ -196,7 +212,7 @@ const releases = [
       },
       {
         name: "Guérite",
-        features: [
+        fonctionnelles: [
           "Création d'une autorisation de sortie",
           "Checklist du matériel à la sortie du véhicule",
           "Impression du bon de sortie au format PDF",
@@ -205,7 +221,7 @@ const releases = [
       },
       {
         name: "Administration",
-        features: [
+        fonctionnelles: [
           "Administration des véhicules (ajout / modification)",
           "Administration des clients",
           "Administration des employés",
@@ -217,7 +233,7 @@ const releases = [
       },
       {
         name: "JTrucks Monitor",
-        features: [
+        fonctionnelles: [
           "Affichage des indicateurs clés par période (aujourd'hui, hier, 7 derniers jours, 30 derniers jours, trimestre, année, etc.)",
           "Indicateurs clés du module commande (managers, superviseur des commerciaux)",
           "Indicateurs clés du module voyage (managers, superviseurs logistique, gestionnaires de flottes)",
@@ -232,16 +248,18 @@ const releases = [
       },
       {
         name: "Rapports & tâches automatiques",
-        features: [
+        fonctionnelles: [
           "État automatique des dossiers par module — jour, semaine, mois, trimestre, an : commandes, voyages, opérations de caisse, incidents de suivi, entrées/sorties, factures, rapports financiers des voyages",
           "Rapports par gestionnaire de flotte (GF1 à GF6), par jour/semaine/mois/trimestre : voyages, opérations de caisse, incidents de suivi, entrées/sorties, factures",
           "Suivi stratégique du nombre de voyages terminés par semaine et par mois",
-          "Rapport « Server info » de la veille, envoyé à l'admin, aux product owners et aux managers",
-          "Suppression des dossiers non soumis du mois précédent, envoyée à l'admin",
-          "Archivage des dossiers terminés du mois précédent, envoyé à l'archiviste",
           "Restauration des dossiers à la demande",
           "Réattribution d'un dossier à un autre propriétaire",
           "Diffusion périodique : commandes validées par jour, commandes en mode « chargement avec retour au parc », voyages en cours de suivi, résumé hebdomadaire des voyages clôturés, chiffre d'affaires et chiffres clés de la semaine/du mois, résumé des commandes par client, itinéraires"
+        ],
+        techniques: [
+          "Rapport « Server info » de la veille, envoyé à l'admin, aux product owners et aux managers",
+          "Suppression des dossiers non soumis du mois précédent, envoyée à l'admin",
+          "Archivage des dossiers terminés du mois précédent, envoyé à l'archiviste"
         ]
       }
     ]
@@ -282,19 +300,19 @@ const releases = [
     modules: [
       {
         name: "Transversal",
-        features: [
+        fonctionnelles: [
           "Les pages sont réduites en un seul formulaire pour diminuer le nombre de clics avant validation"
         ]
       },
       {
         name: "Commande",
-        features: [
+        fonctionnelles: [
           "La date de chargement n'est plus conditionnée par la date du jour"
         ]
       },
       {
         name: "Voyage",
-        features: [
+        fonctionnelles: [
           "La date de chargement n'est plus conditionnée par la date du jour",
           "Pour un voyage issu d'une commande à voyages multiples, tous les nombres et montants sont par défaut ceux de la commande divisés par le nombre de voyages",
           "Le contrôle du nombre de voyages est désormais appliqué aux voyages dupliqués",
@@ -303,7 +321,7 @@ const releases = [
       },
       {
         name: "Caisse",
-        features: [
+        fonctionnelles: [
           "Correction de la demande de correction par le responsable de service",
           "Affichage des observations des agents N+1 et N+2"
         ]
@@ -318,7 +336,7 @@ const releases = [
     modules: [
       {
         name: "JTrucks Monitor",
-        features: [
+        fonctionnelles: [
           // --- Alertes et Incidents ---
           "Nouveau : onglet « Alertes et Incidents » dans le menu Supervision (après Exploitation), avec une pastille dans le menu. Dix types d'anomalies sont calculés automatiquement à partir des données déjà chargées et recalculés à chaque chargement",
           "Nouveau : alertes voyages — voyage sans retour (avertissement à 48 h, critique à 96 h) ; voyage terminé non facturé (avertissement à 7 jours, critique à 30 jours)",
@@ -344,17 +362,34 @@ const releases = [
           // --- Autres nouveautés ---
           "Nouveau : statut de mise à jour dans la barre latérale — « Chargement… », « Actualisation… », « Mis à jour à 14:32 », « Données partielles » ou « Échec »",
           "Nouveau : liens partageables — l'onglet et la période figurent dans l'adresse (ex. #tab=statistiques&p=Hier, #tab=alertes) ; le bouton « précédent » du navigateur fonctionne ; la période et le menu replié sont mémorisés",
-          "Nouveau : cache par période — revenir sur une période chargée depuis moins de 5 minutes ne fait aucune requête",
           "Nouveau : notifications discrètes à la place des neuf fenêtres bloquantes du navigateur",
           "Nouveau : page 404 claire pour toute adresse inconnue (vraie erreur HTTP 404, mode sombre pris en compte) avec un bouton « Retour au tableau de bord » ou « Retour à la connexion »",
 
           // --- Améliorations ---
-          "Amélioration : performance — scripts regroupés et minifiés (environ 470 Ko avant, 290 Ko aujourd'hui), bibliothèque PDF téléchargée uniquement au premier export PDF, bibliothèques servies par le site lui-même (plus de dépendance à jsDelivr ni à unpkg), délai de frappe de 200 ms sur les recherches de tableaux",
           "Amélioration : fiabilité — en cas d'échec partiel, la section en panne est nommée dans un bandeau avec « Réessayer » et le statut passe à « Données partielles » ; en cas d'échec total, une vraie erreur s'affiche avec notification et « Réessayer »",
           "Amélioration : délai maximal de 30 secondes par requête avec message clair ; messages de connexion distincts (identifiants incorrects, trop de tentatives, service indisponible) ; session expirée = retour à la connexion avec un message, sans boucle de redirection",
           "Amélioration : premier chargement avec blocs animés (skeleton) à la place des cartes, graphiques et tableaux ; rechargements avec anciennes données grisées et barre de progression ; boutons d'export PDF désactivés avec indicateur pendant la génération",
           "Amélioration : période visible sur mobile — le bouton de période affiche son nom et ses dates courtes (ex. « Cette semaine » puis « 26 oct. – 1 nov. ») et tient dès 320 px de large, en clair comme en sombre",
           "Amélioration : accessibilité — lien « Aller au contenu », indicateur de focus au clavier, page courante signalée dans le menu, touche Échap pour fermer les panneaux, annonces pour les lecteurs d'écran, respect du réglage « réduire les animations » et du mode sombre",
+
+          // --- Corrections ---
+          "Correction : quand toutes les vues de données échouaient, l'écran affichait des zéros avec la mention « à jour » ; c'est maintenant une erreur explicite. Une section de données en panne n'est plus ignorée sans avertissement",
+          "Correction : les compteurs (ex. « 1300 résultats ») et les colonnes de volume et de quantité de Carburation s'affichent avec séparateur de milliers ; les axes et infobulles des graphiques sont toujours en français, quelle que soit la langue du navigateur",
+          "Correction : le panneau de détail d'une ligne n'est plus blanc en mode sombre (titre presque invisible)",
+          "Correction : « Ce trimestre » affichait une fin de trimestre fausse (« Du 01/10/2026 au 31/01/2027 » en novembre) ; il se termine maintenant à la fin du trimestre",
+
+          // --- Suppressions et changements d'interface ---
+          "Suppression : onglet « À propos », fil d'ariane de la barre du haut, badges « Temps réel » (tableau de bord et Exploitation), et marquage « vue / non vue » des alertes (case, bouton, compteur « Déjà vues » et mémorisation locale)",
+          "Suppression : sélecteur d'application « Toutes » de la barre latérale (remplacé par le menu « Applications ») et bloc nom d'utilisateur en bas de la barre latérale (le nom reste dans le menu en haut à droite, avec la déconnexion)",
+          "Changement : le bloc date de la période passe dans la barre supérieure, à côté du sélecteur de période ; les 10 boutons « Actualiser » sont remplacés par une icône ⟳ à côté du statut de mise à jour ; « Système opérationnel » et « Données en direct » sont remplacés par « Mis à jour à HH:MM » ; « Activité récente » passe en pleine largeur",
+          "Changement : le rafraîchissement automatique toutes les 5 minutes est supprimé — les données se rechargent au changement de période et avec l'icône ⟳",
+          "Suppression : carte « Localisation de la flotte » et bibliothèque Leaflet (aucune position GPS n'était disponible) ; le bloc QHSE du tableau de bord devient l'onglet « Alertes et Incidents »",
+          "Changement : l'ancien dépliement des sous-tableaux sous la ligne est remplacé par le panneau de détail commun, pour un comportement identique partout"
+        ],
+        techniques: [
+          // --- Performance ---
+          "Nouveau : cache par période — revenir sur une période chargée depuis moins de 5 minutes ne fait aucune requête",
+          "Amélioration : performance — scripts regroupés et minifiés (environ 470 Ko avant, 290 Ko aujourd'hui), bibliothèque PDF téléchargée uniquement au premier export PDF, bibliothèques servies par le site lui-même (plus de dépendance à jsDelivr ni à unpkg), délai de frappe de 200 ms sur les recherches de tableaux",
 
           // --- Sécurité ---
           "Sécurité : connexion traitée côté serveur — le navigateur envoie un simple formulaire au site et c'est le serveur qui contacte FormSolution ; le mot de passe n'est plus encodé ni transmis directement à FormSolution depuis le navigateur",
@@ -367,20 +402,10 @@ const releases = [
           "Sécurité : bibliothèque PDF jsPDF 2.5.2 (une faille critique et deux élevées) remplacée par la version 4.2.1 ; 0 faille connue",
 
           // --- Corrections ---
-          "Correction : quand toutes les vues de données échouaient, l'écran affichait des zéros avec la mention « à jour » ; c'est maintenant une erreur explicite. Une section de données en panne n'est plus ignorée sans avertissement",
           "Correction : le tableau de bord n'apparaît plus brièvement avant la redirection vers la connexion",
           "Correction : le nom de l'application web (manifest) était vide ; il vaut maintenant « JTrucks Monitor »",
-          "Correction : les compteurs (ex. « 1300 résultats ») et les colonnes de volume et de quantité de Carburation s'affichent avec séparateur de milliers ; les axes et infobulles des graphiques sont toujours en français, quelle que soit la langue du navigateur",
-          "Correction : le panneau de détail d'une ligne n'est plus blanc en mode sombre (titre presque invisible)",
-          "Correction : « Ce trimestre » affichait une fin de trimestre fausse (« Du 01/10/2026 au 31/01/2027 » en novembre) ; il se termine maintenant à la fin du trimestre",
 
-          // --- Suppressions et changements d'interface ---
-          "Suppression : onglet « À propos », fil d'ariane de la barre du haut, badges « Temps réel » (tableau de bord et Exploitation), et marquage « vue / non vue » des alertes (case, bouton, compteur « Déjà vues » et mémorisation locale)",
-          "Suppression : sélecteur d'application « Toutes » de la barre latérale (remplacé par le menu « Applications ») et bloc nom d'utilisateur en bas de la barre latérale (le nom reste dans le menu en haut à droite, avec la déconnexion)",
-          "Changement : le bloc date de la période passe dans la barre supérieure, à côté du sélecteur de période ; les 10 boutons « Actualiser » sont remplacés par une icône ⟳ à côté du statut de mise à jour ; « Système opérationnel » et « Données en direct » sont remplacés par « Mis à jour à HH:MM » ; « Activité récente » passe en pleine largeur",
-          "Changement : le rafraîchissement automatique toutes les 5 minutes est supprimé — les données se rechargent au changement de période et avec l'icône ⟳",
-          "Suppression : carte « Localisation de la flotte » et bibliothèque Leaflet (aucune position GPS n'était disponible) ; le bloc QHSE du tableau de bord devient l'onglet « Alertes et Incidents »",
-          "Changement : l'ancien dépliement des sous-tableaux sous la ligne est remplacé par le panneau de détail commun, pour un comportement identique partout",
+          // --- Suppressions ---
           "Suppression : page d'accueil commerciale (/landing-page), page de contact (/contact) avec son formulaire d'envoi, et anciennes adresses en .html (/index.html, /login.html…), qui répondent maintenant par la page 404 ; seules / (tableau de bord) et /login existent"
         ]
       }
